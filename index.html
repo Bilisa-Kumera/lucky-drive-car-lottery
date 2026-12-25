@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUCKY DRIVE — Win The Night | Live Car Lottery</title>
+<meta name="description" content="Live car lottery in Ethiopia. Pick your lucky numbers, pay with telebirr, CBE or COOPay, watch the draw live. Demo showcase.">
+<meta property="og:title" content="LUCKY DRIVE — Win The Night"><meta property="og:description" content="Pick your lucky numbers. Live draw tonight 9:00 PM EAT."><meta property="og:image" content="suv-hero.jpg">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0} :root{--bg:#070604;--card:#14110b;--card2:#1c1810;--gold:#f5c542;--gold2:#ffdf8a;--gold3:#b8860b;--txt:#fff8e7;--mut:#b8ab8d;--line:rgba(245,197,66,.22);--green:#35e08a;--red:#ff5a5a;--amber:#ffb020}
+html{scroll-behavior:smooth}body{background:radial-gradient(1000px 600px at 80% -10%,rgba(245,197,66,.18),transparent 60%),radial-gradient(800px 500px at 0 40%,rgba(184,134,11,.12),transparent),var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;padding-bottom:86px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");z-index:1}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0}input,select{font:inherit}
+.wrap{max-width:1240px;margin:auto;padding:0 18px;position:relative;z-index:2}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,6,4,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:13px 0}.logo{font-weight:950;letter-spacing:.14em;font-size:19px}.logo b{background:linear-gradient(90deg,#fff2c4,var(--gold),#fff2c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:9px;letter-spacing:.34em;color:var(--mut);font-weight:700}
+.links{display:none;gap:22px;margin-left:28px;color:var(--mut);font-weight:650;font-size:14px}.links button{background:none;color:inherit}.links button:hover{color:var(--gold2)}
+.sp{flex:1}.lang{display:flex;background:#1a160e;border:1px solid var(--line);border-radius:999px;padding:3px}.lang button{background:none;color:var(--mut);padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px}.lang button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#1a1200}
+.livepill{display:none;align-items:center;gap:7px;border:1px solid rgba(255,90,90,.5);color:#ffb3b3;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:850}.dot{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,59,48,.18)}}
+.demo{background:linear-gradient(90deg,#3a2a00,#6b4e00,#3a2a00);text-align:center;font-size:12px;font-weight:800;letter-spacing:.08em;padding:7px;color:#ffe9a8}
+.screen{display:none;animation:fade .45s ease}.screen.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.hero{padding:34px 0 10px;display:grid;gap:22px}
+.eyebrow{color:var(--gold);letter-spacing:.32em;font-size:11px;font-weight:900}
+h1{font-size:clamp(52px,11vw,118px);line-height:.88;letter-spacing:-.045em;font-weight:980;text-transform:uppercase}
+h1 .foil{background:linear-gradient(100deg,#8a5a00,#f5c542 25%,#fff6cf 50%,#f5c542 75%,#8a5a00);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 4s linear infinite}@keyframes foil{to{background-position:200% 0}}
+.sub{color:var(--mut);font-size:17px;line-height:1.55;max-width:560px}.am{color:var(--gold2);font-weight:750}
+.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 11px;border-radius:999px;font-size:12px;font-weight:750;color:#e9dcbc}
+.cta{display:flex;gap:10px;flex-wrap:wrap}.btn{background:linear-gradient(135deg,#ffe89a,var(--gold) 45%,#c9930a);color:#1c1300;font-weight:950;padding:16px 24px;border-radius:16px;box-shadow:0 12px 34px rgba(245,197,66,.28);transition:.2s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--line);box-shadow:none}.btn.small{padding:11px 16px;border-radius:12px;font-size:14px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.carcard{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);min-height:340px}
+.carcard img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;animation:zoom 14s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.07)}}
+.carcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.88)),linear-gradient(100deg,transparent 40%,rgba(255,230,150,.16) 50%,transparent 60%);background-size:100% 100%,220% 100%;animation:shine 5s linear infinite}@keyframes shine{to{background-position:0 0,-220% 0}}
+.carinfo{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:end;gap:14px}
+.carinfo h2{font-size:clamp(26px,5vw,44px);letter-spacing:-.03em}.price{font-size:13px;color:var(--mut)}.price b{color:var(--gold2);font-size:22px}
+.ticketfloat{position:absolute;z-index:3;top:18px;right:16px;transform:rotate(6deg);background:linear-gradient(135deg,#ffe89a,#d9a514);color:#211600;border-radius:14px;padding:12px 16px;font-weight:950;box-shadow:0 16px 40px rgba(0,0,0,.45);animation:float 3.4s ease-in-out infinite}@keyframes float{50%{transform:rotate(3deg) translateY(-8px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:15px;text-align:center}.stat b{font-size:clamp(19px,4vw,30px);color:var(--gold2);display:block}.stat span{font-size:11px;letter-spacing:.14em;color:var(--mut);font-weight:800;text-transform:uppercase}
+.count{display:flex;gap:9px}.orb{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a2f16,#14110b 70%);border:1px solid var(--line);text-align:center}.orb b{font-size:24px;color:var(--gold2);display:block;line-height:1}.orb span{font-size:9px;letter-spacing:.2em;color:var(--mut)}
+.progress{height:13px;background:#26200f;border-radius:999px;overflow:hidden;border:1px solid var(--line)}.progress i{display:block;height:100%;width:78%;background:linear-gradient(90deg,#b8860b,var(--gold),#fff0b3);border-radius:999px;position:relative;transition:width 1s}.progress i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:shine 2.2s linear infinite;background-size:200% 100%}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:12px 0;margin:26px 0;background:rgba(245,197,66,.05)}.marquee div{display:flex;gap:38px;white-space:nowrap;width:max-content;animation:mq 26s linear infinite;font-weight:850;color:#e9dcbc}@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:26px 0}.sec h2{font-size:clamp(30px,6vw,52px);letter-spacing:-.035em;text-transform:uppercase}.sec p.lead{color:var(--mut);margin:8px 0 18px}
+.grid{display:grid;gap:16px}.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-4px);border-color:rgba(245,197,66,.55)}
+.card .img{height:190px;position:relative;overflow:hidden}.card .img img{width:100%;height:100%;object-fit:cover}.card .img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.65))}
+.fav{position:absolute;z-index:2;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:18px;border:1px solid var(--line)}.fav.on{color:var(--gold)}
+.tag{position:absolute;z-index:2;left:12px;top:12px;background:#ff3b30;color:#fff;font-size:11px;font-weight:950;letter-spacing:.12em;padding:6px 9px;border-radius:999px}.tag.gold{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#1c1300}
+.card .body{padding:18px}.card h3{font-size:23px}.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin:9px 0}.meta b{color:var(--gold2)}
+.how{display:grid;gap:12px}.step{padding:20px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03)}.step b.num{font-size:38px;color:transparent;-webkit-text-stroke:1.5px var(--gold);display:block}.step p{color:var(--mut);line-height:1.5;margin-top:6px}
+.winner{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);margin-bottom:10px}.ava{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#211600;font-weight:950;font-size:19px;flex:none}
+.winner small{color:var(--mut);display:block;margin-top:2px}.winner .wn{margin-left:auto;text-align:right}.winner .wn b{color:var(--gold2);font-size:19px}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;padding:20px}
+label{font-size:12px;font-weight:850;letter-spacing:.1em;color:var(--mut);text-transform:uppercase;display:block;margin:14px 0 7px}
+input,select{width:100%;background:#0d0b07;border:1px solid var(--line);color:var(--txt);border-radius:13px;padding:14px;outline:none}input:focus,select:focus{border-color:var(--gold)}
+.err{color:var(--red);font-size:13px;margin-top:6px;min-height:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#1a160e;border:1px solid var(--line);color:var(--mut);padding:9px 13px;border-radius:999px;font-weight:800;font-size:13px}.chip.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#1c1300;border-color:transparent}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:12px 0}.legend i{width:13px;height:13px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:5px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.num{background:#1d190f;border:1px solid rgba(245,197,66,.18);color:#e9dcbc;border-radius:11px;padding:12px 2px;font-weight:850;font-size:13px;transition:.15s}.num:hover{border-color:var(--gold);transform:translateY(-1px)}
+.num.sold{background:#2a1414;color:#8a5a5a;text-decoration:line-through;cursor:not-allowed}.num.pending{background:#33270c;color:var(--amber);cursor:not-allowed}
+.num.sel{background:linear-gradient(135deg,#ffe89a,var(--gold3));color:#1c1300;border-color:#ffe89a;box-shadow:0 6px 18px rgba(245,197,66,.35)}
+.num.mine{background:#0f2e1e;color:var(--green);border-color:var(--green)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0;color:var(--mut);font-size:13px;font-weight:750}
+.tray{position:sticky;bottom:96px;z-index:20;background:rgba(20,17,11,.94);backdrop-filter:blur(14px);border:1px solid rgba(245,197,66,.5);border-radius:20px;padding:15px;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.55);margin-top:16px}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:42px;height:42px;border-radius:12px;background:#241d10;color:var(--gold2);font-size:21px;border:1px solid var(--line)}.qty b{font-size:21px;min-width:28px;text-align:center}
+.steps{display:flex;gap:8px;margin:18px 0}.steps div{flex:1;text-align:center;padding:11px 4px;border-radius:13px;background:#17130c;border:1px solid var(--line);color:var(--mut);font-size:12px;font-weight:850}.steps div.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#1c1300}.steps div.done{color:var(--green);border-color:rgba(53,224,138,.5)}
+.pay{display:grid;gap:10px}.payopt{display:flex;gap:13px;align-items:center;text-align:left;width:100%;padding:16px;border-radius:17px;background:#17130c;border:1px solid var(--line);color:var(--txt)}.payopt.on{border-color:var(--gold);background:#241b08}.payopt .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:950;color:#fff;flex:none}.payopt small{color:var(--mut);display:block}
+.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed rgba(245,197,66,.18);color:var(--mut)}.row b{color:var(--txt)}.row.total{font-size:19px}.row.total b{color:var(--gold2)}
+.tkt{background:linear-gradient(135deg,#ffe89a,#e6b51f 55%,#b8860b);color:#211600;border-radius:20px;padding:19px;position:relative;overflow:hidden;margin-bottom:12px}
+.tkt:after,.tkt:before{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--bg);top:50%;transform:translateY(-50%)}.tkt:before{left:-14px}.tkt:after{right:-14px}
+.tkt .no{font-size:34px;font-weight:980;letter-spacing:.06em}.tkt small{font-weight:800;opacity:.75}.qr{width:74px;height:74px;background:#fff;border-radius:10px;display:grid;grid-template-columns:repeat(7,1fr);padding:6px;gap:2px}.qr i{background:#111;border-radius:1px}.qr i:nth-child(3n){opacity:0}
+.bottomnav{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:rgba(18,15,9,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.bottomnav button{background:none;color:var(--mut);font-size:11px;font-weight:850;padding:8px 2px;border-radius:15px}.bottomnav button span{display:block;font-size:20px;margin-bottom:2px}.bottomnav button.on{background:linear-gradient(135deg,rgba(245,197,66,.28),rgba(245,197,66,.08));color:var(--gold2)}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px}.modal.on{display:grid}
+.stage{max-width:560px;width:100%;text-align:center;background:radial-gradient(500px 300px at 50% 0,rgba(245,197,66,.25),transparent),#12100a;border:1px solid rgba(245,197,66,.55);border-radius:30px;padding:34px 22px;position:relative;overflow:hidden}
+.ring{width:230px;height:230px;margin:22px auto;border-radius:50%;border:2px solid rgba(245,197,66,.4);display:grid;place-items:center;position:relative;animation:spinSlow 14s linear infinite}
+.ring:before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px dashed rgba(245,197,66,.6)}
+@keyframes spinSlow{to{transform:rotate(360deg)}}.drawno{font-size:58px;font-weight:980;letter-spacing:.08em;color:var(--gold2);animation:none}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);z-index:120;background:#fff3cf;color:#211600;font-weight:900;padding:14px 19px;border-radius:15px;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 18px 44px rgba(0,0,0,.5);max-width:92vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+.bars{display:flex;align-items:end;gap:7px;height:130px;margin-top:16px}.bars i{flex:1;background:linear-gradient(180deg,#ffe89a,#b8860b);border-radius:7px 7px 0 0;min-height:8px;animation:grow 1s ease}@keyframes grow{from{height:0}}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:11px 6px;border-bottom:1px solid rgba(245,197,66,.14);text-align:left}th{color:var(--mut);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:34px 0 20px;color:var(--mut);font-size:13px;line-height:1.7;margin-top:30px}
+.confetti{position:fixed;top:-12px;z-index:200;width:9px;height:15px;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+@media(min-width:820px){body{padding-bottom:0}.links{display:flex}.livepill{display:flex}.bottomnav{display:none}.hero{grid-template-columns:1.02fr 1fr;align-items:center;padding-top:54px}.grid{grid-template-columns:repeat(3,1fr)}.how{grid-template-columns:repeat(3,1fr)}.nums{grid-template-columns:repeat(10,1fr)}.tray{bottom:18px}.two{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div class="demo">★ DEMO SHOWCASE — NO REAL PAYMENT · <span data-i="demo2">Tickets are simulated for client presentation</span> ★</div>
+<header><div class="wrap nav">
+ <a class="logo" href="#" onclick="go('home');return false"><b>LUCKY DRIVE</b><small>LIVE CAR LOTTERY · ETHIOPIA</small></a>
+ <nav class="links"><button onclick="go('home')" data-i="home">Home</button><button onclick="go('tickets')" data-i="mytickets">My Tickets</button><button onclick="go('winners')" data-i="winners">Winners</button><button onclick="go('admin')">Admin</button></nav>
+ <div class="sp"></div><div class="livepill"><span class="dot"></span><span id="viewers">12,480</span>&nbsp;<span data-i="watching">watching</span></div>
+ <div class="lang"><button data-lang="en" class="on" onclick="setLang('en')">EN</button><button data-lang="am" onclick="setLang('am')">አማ</button><button data-lang="om" onclick="setLang('om')">OM</button></div>
+</div></header>
+<main class="wrap">
+
+<!-- HOME -->
+<section id="s-home" class="screen on">
+ <div class="hero">
+  <div>
+   <p class="eyebrow">● <span data-i="livedraw">LIVE DRAW</span> · <span data-i="tonight">TONIGHT 9:00 PM EAT</span> · BOLE, ADDIS ABABA</p>
+   <h1><span data-i="win">Win</span><br><span class="foil" data-i="thenight">The Night.</span></h1>
+   <p class="sub"><span class="am">መኪናውን ዛሬ ሌሊት ያሸንፉ።</span> <span data-i="herosub">Pick your lucky numbers, pay in seconds, and watch your car being drawn live — verified, transparent, unforgettable.</span></p>
+   <div style="height:16px"></div>
+   <div class="count" id="countdown">
+     <div class="orb"><div><b id="cd-h">02</b><span data-i="hours">HOURS</span></div></div>
+     <div class="orb"><div><b id="cd-m">14</b><span data-i="mins">MINS</span></div></div>
+     <div class="orb"><div><b id="cd-s">36</b><span data-i="secs">SECS</span></div></div>
+   </div>
+   <div style="height:18px"></div>
+   <div class="cta"><button class="btn" onclick="openDetail(0)" data-i="buy">🎟 Buy Ticket — ETB 3,000</button><button class="btn ghost" onclick="startDraw()" data-i="watchlive">▶ Watch Live Draw</button></div>
+   <div style="height:16px"></div>
+   <div class="badges"><span class="badge">✓ <span data-i="verified">Verified draw</span></span><span class="badge">telebirr · CBE Birr · COOPay</span><span class="badge">📩 <span data-i="smsticket">Ticket by SMS</span></span><span class="badge">18+</span></div>
+  </div>
+  <div class="carcard"><img src="suv-hero.jpg" alt="Premium SUV prize">
+    <div class="ticketfloat">🎟 #4821<br><small>ETB 3,000</small></div>
+    <div class="carinfo"><div><p class="eyebrow" data-i="featured">FEATURED PRIZE</p><h2>BYD Qin Plus</h2><p class="price"><span data-i="ticket">Ticket</span> <b>ETB 3,000</b> · 4,500 <span data-i="tickets">tickets</span></p></div>
+    <button class="btn small" onclick="openDetail(0)" data-i="pick">Pick Numbers →</button></div>
+  </div>
+ </div>
+ <div class="stats">
+   <div class="stat"><b id="st-sold">3,510</b><span data-i="sold">Sold</span></div>
+   <div class="stat"><b id="st-left">990</b><span data-i="remaining">Remaining</span></div>
+   <div class="stat"><b id="st-part">2,847</b><span data-i="players">Players</span></div>
+   <div class="stat"><b>78%</b><span data-i="filled">Filled</span></div>
+ </div>
+ <div class="progress"><i id="hero-prog"></i></div>
+ <div class="marquee"><div id="mq"></div></div>
+
+ <div class="sec"><p class="eyebrow" data-i="active">ACTIVE LOTTERIES</p><h2 data-i="choosecar">Choose your car</h2><p class="lead" data-i="chooselead">Every draw is live-streamed. Winner verified by phone + ID, car handed over in Addis Ababa.</p>
+ <div class="grid" id="lotteries"></div></div>
+
+ <div class="sec"><p class="eyebrow" data-i="how">HOW IT WORKS</p><h2 data-i="threesteps">Three steps to the keys</h2><div style="height:16px"></div>
+ <div class="how">
+  <div class="step"><b class="num">01</b><h3 data-i="h1">Pick lucky numbers</h3><p data-i="h1p">Choose from the live number board, search your favourite, or let Quick Pick surprise you.</p></div>
+  <div class="step"><b class="num">02</b><h3 data-i="h2">Pay in seconds</h3><p data-i="h2p">telebirr, CBE Birr or COOPay. Your ticket arrives instantly by SMS and in My Tickets.</p></div>
+  <div class="step"><b class="num">03</b><h3 data-i="h3">Watch it live</h3><p data-i="h3p">The draw happens live at 9:00 PM EAT with independent audit. Winner announced on the spot.</p></div>
+ </div></div>
+
+ <div class="sec"><p class="eyebrow">🏆 <span data-i="recentwinners">RECENT WINNERS</span></p><h2 data-i="theydrive">They drive tonight</h2><div style="height:16px"></div><div id="home-winners"></div>
+ <button class="btn ghost" onclick="go('winners')" data-i="allwinners">See all winners →</button></div>
+</section>
+
+<!-- DETAIL + NUMBERS -->
+<section id="s-detail" class="screen">
+ <div style="padding:20px 0"><button class="btn ghost small" onclick="go('home')">← <span data-i="back">Back</span></button></div>
+ <div class="two">
+  <div>
+   <div class="carcard" style="min-height:300px"><img id="d-img" src="suv-hero.jpg" alt=""><div class="ticketfloat" id="d-float">🎟 ETB 3,000</div>
+    <div class="carinfo"><div><p class="eyebrow">● LIVE · <span data-i="tonight">TONIGHT 9:00 PM EAT</span></p><h2 id="d-name">BYD Qin Plus</h2><p class="price" id="d-meta"></p></div></div></div>
+   <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+     <div class="stat"><b id="d-sold">—</b><span data-i="sold">Sold</span></div>
+     <div class="stat"><b id="d-left">—</b><span data-i="remaining">Remaining</span></div>
+     <div class="stat"><b id="d-pct">—</b><span data-i="filled">Filled</span></div>
+   </div>
+   <div class="progress"><i id="d-prog"></i></div>
+   <div class="panel" style="margin-top:16px">
+     <h3>🎲 <span data-i="picknumbers">Pick your lucky numbers</span></h3>
+     <div class="legend"><span><i style="background:#1d190f;border:1px solid var(--gold)"></i><span data-i="available">Available</span></span>
+     <span><i style="background:linear-gradient(135deg,#ffe89a,#b8860b)"></i><span data-i="selected">Selected</span></span>
+     <span><i style="background:#33270c"></i><span data-i="pending">Pending</span></span>
+     <span><i style="background:#2a1414"></i><span data-i="sold">Sold</span></span>
+     <span><i style="background:#0f2e1e"></i><span data-i="mine">Mine</span></span></div>
+     <div style="display:flex;gap:9px;flex-wrap:wrap">
+       <input id="num-search" inputmode="numeric" placeholder="🔎 4821" style="flex:1;min-width:130px" onkeydown="if(event.key==='Enter')searchNum()">
+       <button class="btn ghost small" onclick="searchNum()" data-i="search">Search</button>
+       <button class="btn ghost small" onclick="quickPick()">🎲 <span data-i="quickpick">Quick Pick</span></button>
+       <button class="btn ghost small" onclick="clearSel()" data-i="clear">Clear</button>
+     </div>
+     <div style="height:12px"></div>
+     <div class="chips" id="num-filter">
+       <button class="chip on" data-f="all" onclick="setFilter('all',this)" data-i="all">All</button>
+       <button class="chip" data-f="available" onclick="setFilter('available',this)" data-i="available">Available</button>
+       <button class="chip" data-f="pending" onclick="setFilter('pending',this)" data-i="pending">Pending</button>
+       <button class="chip" data-f="sold" onclick="setFilter('sold',this)" data-i="sold">Sold</button>
+     </div>
+     <div style="height:14px"></div><div class="nums" id="nums"></div>
+     <div class="pager"><button class="btn ghost small" onclick="pageNum(-1)">←</button><span id="page-info"></span><button class="btn ghost small" onclick="pageNum(1)">→</button></div>
+   </div>
+  </div>
+  <aside class="panel">
+    <h3 data-i="yourtickets">Your tickets</h3>
+    <label data-i="quantity">Quantity (Quick Pick)</label>
+    <div class="qty"><button onclick="qtyCh(-1)">−</button><b id="qty">1</b><button onclick="qtyCh(1)">+</button>
+    <button class="btn ghost small" onclick="quickPick()" data-i="shuffle">🔀 Shuffle</button></div>
+    <label data-i="selectednumbers">Selected numbers</label>
+    <div class="chips" id="sel-chips"><span style="color:var(--mut);font-size:14px" data-i="noneyet">None yet — tap a number</span></div>
+    <div style="height:10px"></div>
+    <div class="row"><span data-i="priceperticket">Price per ticket</span><b id="sum-price">ETB 3,000</b></div>
+    <div class="row"><span data-i="tickets">Tickets</span><b id="sum-count">0</b></div>
+    <div class="row total"><span data-i="total">Total</span><b id="sum-total">ETB 0</b></div>
+    <div style="height:14px"></div>
+    <button class="btn" style="width:100%" id="to-checkout" onclick="toCheckout()" disabled data-i="continue">Continue to Checkout →</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" style="width:100%" onclick="shareLottery()">↗ <span data-i="share">Share with friends</span></button>
+    <p style="color:var(--mut);font-size:12px;line-height:1.6;margin-top:14px">✓ <span data-i="trust">Independent draw audit · Winner verified by phone + ID · 18+ only · Demo — no real payment</span></p>
+  </aside>
+ </div>
+ <div class="tray" id="tray" style="display:none"><div><b id="tray-count">0</b> <span data-i="tickets">tickets</span> · <b id="tray-total" style="color:var(--gold2)">ETB 0</b></div><button class="btn small" onclick="toCheckout()" data-i="checkout">Checkout →</button></div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="s-checkout" class="screen">
+ <div style="padding:20px 0"><button class="btn ghost small" onclick="go('detail')">← <span data-i="back">Back</span></button>
+ <h2 style="font-size:clamp(32px,7vw,54px);text-transform:uppercase;letter-spacing:-.03em;margin-top:14px" data-i="checkouttitle">Checkout</h2></div>
+ <div class="steps"><div id="st1" class="on">1 · <span data-i="yourinfo">Your Info</span></div><div id="st2">2 · <span data-i="payment">Payment</span></div><div id="st3">3 · <span data-i="confirm">Confirm</span></div></div>
+ <div class="two">
+  <div class="panel">
+   <div id="co-1">
+     <h3 data-i="who">Who is playing?</h3>
+     <label data-i="fullname">Full name</label><input id="co-name" placeholder="Abebe Kebede" autocomplete="name">
+     <label data-i="phone">Phone (ticket by SMS)</label><input id="co-phone" placeholder="0911 234 567" inputmode="tel" autocomplete="tel">
+     <div class="err" id="co-err"></div>
+     <button class="btn" style="width:100%" onclick="coStep(2)" data-i="continuepay">Continue to Payment →</button>
+   </div>
+   <div id="co-2" style="display:none">
+     <h3 data-i="paywith">Pay with</h3><div style="height:12px"></div>
+     <div class="pay" id="payopts"></div>
+     <label data-i="txnref">Transaction reference (demo — any text)</label><input id="co-txn" placeholder="e.g. DLP34EVCYX">
+     <div class="err" id="co-err2"></div>
+     <button class="btn" style="width:100%" onclick="coStep(3)" data-i="review">Review & Confirm →</button>
+   </div>
+   <div id="co-3" style="display:none">
+     <h3>✅ <span data-i="almost">Almost yours</span></h3><div id="co-review" style="margin:10px 0"></div>
+     <button class="btn" style="width:100%" onclick="placeOrder()" data-i="confirmbuy">Confirm & Get My Tickets 🎟</button>
+     <p style="color:var(--mut);font-size:12px;margin-top:12px;line-height:1.6" data-i="demopay">Demo payment — no money moves. In production this verifies telebirr/CBE/COOPay automatically before issuing tickets.</p>
+   </div>
+   <div id="co-done" style="display:none">
+     <h3 style="font-size:28px">🎉 <span data-i="yourein">You're in!</span></h3>
+     <p style="color:var(--mut);margin:8px 0 16px" data-i="sent">Tickets saved here and (in production) sent by SMS. Good luck tonight!</p>
+     <div id="done-tickets"></div>
+     <div class="cta"><button class="btn" onclick="go('tickets')" data-i="viewtickets">View My Tickets</button><button class="btn ghost" onclick="shareLottery()">↗ <span data-i="share">Share</span></button></div>
+   </div>
+  </div>
+  <aside class="panel"><h3 data-i="ordersummary">Order summary</h3><div id="co-summary" style="margin-top:8px"></div></aside>
+ </div>
+</section>
+
+<!-- MY TICKETS -->
+<section id="s-tickets" class="screen">
+ <div class="sec"><p class="eyebrow">🎟 <span data-i="mytickets">MY TICKETS</span></p><h2 data-i="yourluck">Your luck, saved</h2>
+ <div class="panel" style="margin:16px 0"><label data-i="lookup">Find tickets by phone</label>
+ <div style="display:flex;gap:9px;flex-wrap:wrap"><input id="lookup-phone" placeholder="0911 234 567" inputmode="tel" style="flex:1;min-width:180px">
+ <button class="btn" onclick="lookup()" data-i="find">Find</button></div><div class="err" id="lookup-err"></div></div>
+ <div id="my-tickets"></div></div>
+</section>
+
+<!-- WINNERS -->
+<section id="s-winners" class="screen">
+ <div class="sec"><p class="eyebrow">🏆 <span data-i="winners">WINNERS</span></p><h2 data-i="halloffame">Hall of fame</h2>
+ <p class="lead" data-i="masked">Phone numbers are masked for privacy. Every winner verified by phone + ID before handover.</p>
+ <div id="all-winners"></div>
+ <button class="btn" onclick="startDraw()" data-i="watchlive">▶ Watch Live Draw</button></div>
+</section>
+
+<!-- PROFILE -->
+<section id="s-profile" class="screen">
+ <div class="sec"><p class="eyebrow">👤 <span data-i="profile">PROFILE</span></p><h2 data-i="youraccount">Your account</h2><div style="height:16px"></div>
+ <div class="two">
+  <div class="panel"><label data-i="fullname">Full name</label><input id="pf-name" placeholder="Abebe Kebede">
+   <label data-i="phone">Phone</label><input id="pf-phone" placeholder="0911 234 567" inputmode="tel">
+   <label data-i="language">Language</label><select id="pf-lang" onchange="setLang(this.value)"><option value="en">English</option><option value="am">አማርኛ</option><option value="om">Afaan Oromoo</option></select>
+   <div style="height:16px"></div><button class="btn" style="width:100%" onclick="saveProfile()" data-i="save">Save Profile</button></div>
+  <div class="panel"><h3>🔔 <span data-i="notifications">Notifications</span></h3>
+   <div class="row"><span data-i="drawalerts">Draw alerts</span><button class="chip on" id="nt-draw" onclick="toggleNt(this)">ON</button></div>
+   <div class="row"><span data-i="winneralerts">Winner announcements</span><button class="chip on" onclick="toggleNt(this)">ON</button></div>
+   <div class="row"><span data-i="newcars">New car launches</span><button class="chip" onclick="toggleNt(this)">OFF</button></div>
+   <h3 style="margin-top:20px">♥ <span data-i="favourites">Favourites</span></h3><div id="pf-favs" style="color:var(--mut);margin-top:8px">—</div>
+   <h3 style="margin-top:20px">🎟 <span data-i="stats">Your stats</span></h3><div id="pf-stats" style="color:var(--mut);margin-top:8px;line-height:1.8">—</div></div>
+ </div></div>
+</section>
+
+<!-- ADMIN -->
+<section id="s-admin" class="screen">
+ <div class="sec"><p class="eyebrow">🛠 ADMIN DEMO</p><h2>Control room</h2><p class="lead">Live sales, orders, verification queue and draw control — demo data, masked phones.</p>
+ <div class="stats"><div class="stat"><b>ETB 10.5M</b><span>Sales today</span></div><div class="stat"><b>3,510</b><span>Tickets sold</span></div><div class="stat"><b>2,847</b><span>Players</span></div><div class="stat"><b>12,480</b><span>Watching live</span></div></div>
+ <div class="two">
+  <div class="panel"><h3>📈 Sales by hour</h3><div class="bars" id="bars"></div>
+   <h3 style="margin-top:24px">🧾 Recent orders</h3><div style="overflow-x:auto"><table><tr><th>Ticket</th><th>Buyer</th><th>Phone</th><th>Pay</th><th>Status</th></tr><tbody id="admin-orders"></tbody></table></div></div>
+  <div>
+   <div class="panel"><h3>✅ Verification queue</h3><div id="verify-q"></div></div>
+   <div class="panel" style="margin-top:16px"><h3>🎲 Draw control</h3><p style="color:var(--mut);line-height:1.6;margin:8px 0 14px">Run the audited live draw simulation. Winning number locks digit by digit with confetti.</p>
+   <button class="btn" style="width:100%" onclick="startDraw()">▶ Start Live Draw</button></div>
+  </div>
+ </div></div>
+</section>
+
+<footer><b style="color:var(--gold2)">LUCKY DRIVE</b> · Bole, Addis Ababa · Draw nightly 9:00 PM EAT<br>
+<span data-i="footer">18+ only. Play responsibly. Independent draw audit. Winner verified by phone + ID. Demo showcase — no real payment, no real tickets.</span><br>
+telebirr · CBE Birr · COOPay · መኪናውን ዛሬ ሌሊት ያሸንፉ</footer>
+</main>
+
+<nav class="bottomnav">
+ <button data-nav="home" class="on" onclick="go('home')"><span>⌂</span><i data-i="home">Home</i></button>
+ <button data-nav="detail" onclick="openDetail(cur)"><span>🎟</span><i data-i="buy2">Buy</i></button>
+ <button data-nav="tickets" onclick="go('tickets')"><span>🎫</span><i data-i="tickets">Tickets</i></button>
+ <button data-nav="winners" onclick="go('winners')"><span>🏆</span><i data-i="winners">Winners</i></button>
+ <button data-nav="profile" onclick="go('profile')"><span>👤</span><i data-i="profile">Profile</i></button>
+</nav>
+
+<div class="modal" id="draw-modal"><div class="stage">
+ <p class="eyebrow">● <span data-i="livedraw">LIVE DRAW</span> · BYD QIN PLUS</p>
+ <h2 style="font-size:38px;text-transform:uppercase;letter-spacing:-.02em" id="draw-title" data-i="drawing">Drawing…</h2>
+ <div class="ring"><div class="drawno" id="draw-no">····</div></div>
+ <p style="color:var(--mut)" id="draw-sub" data-i="goodluck">Good luck to all 2,847 players 🍀</p>
+ <div style="height:20px"></div>
+ <button class="btn" id="draw-btn" onclick="runDraw()" data-i="startdraw">🎲 Start Draw</button>
+ <button class="btn ghost" onclick="closeDraw()" data-i="close">Close</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), pad=n=>String(n).padStart(4,'0');
+const LOT=[
+ {name:'BYD Qin Plus',price:3000,total:4500,sold:3510,part:2847,tag:'LIVE',filter:'none',spec:'Electric · 510 km range'},
+ {name:'Dongfeng M-Hero',price:7000,total:3000,sold:1740,part:1312,tag:'PREMIUM',filter:'hue-rotate(18deg) saturate(1.15)',spec:'Luxury 4×4 · 1,000+ hp'},
+ {name:'BYD Sealion 06',price:3500,total:4000,sold:2360,part:1904,tag:'NEW',filter:'hue-rotate(-14deg) brightness(1.06)',spec:'Electric SUV · Family size'}];
+const WINNERS=[
+ {n:'Selam T.',c:'Hawassa',car:'BYD Qin Plus',no:7319,ph:'0911 482 731',d:'Yesterday'},
+ {n:'Yonas M.',c:'Dire Dawa',car:'BYD Sealion 06',no:2048,ph:'0922 715 204',d:'2 days ago'},
+ {n:'Meron A.',c:'Addis Ababa',car:'Dongfeng M-Hero',no:9156,ph:'0933 908 156',d:'3 days ago'},
+ {n:'Chaltu B.',c:'Adama',car:'BYD Qin Plus',no:4821,ph:'0944 126 821',d:'Last week'},
+ {n:'Dawit K.',c:'Mekelle',car:'BYD Sealion 06',no:3377,ph:'0955 640 377',d:'Last week'}];
+const PAY=[{id:'telebirr',n:'telebirr',s:'Ethio telecom · instant',c:'#00a651',ic:'t'},{id:'CBE Birr',n:'CBE Birr',s:'Commercial Bank of Ethiopia',c:'#7b2d8b',ic:'C'},{id:'COOPay',n:'COOPay',s:'Cooperative Bank of Oromia',c:'#e67e22',ic:'Co'}];
+let cur=0,sel=new Set(),qty=1,page=0,filter='all',payMethod='telebirr',lang='en';
+const PAGE=200;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let myTickets=store.get('ld_tickets',[]),favs=new Set(store.get('ld_favs',[])),profile=store.get('ld_profile',{});
+const I18N={
+am:{home:'መነሻ',mytickets:'ትኬቶቼ',winners:'አሸናፊዎች',watching:'እየተመለከቱ',livedraw:'ቀጥታ እጣ',tonight:'ዛሬ ሌሊት 3:00',win:'ዛሬ',thenight:'ሌሊት አሸንፍ።',herosub:'የእድል ቁጥሮችዎን ይምረጡ፣ በሰከንዶች ይክፈሉ፣ መኪናዎ በቀጥታ ሲወጣ ይመልከቱ።',hours:'ሰዓት',mins:'ደቂቃ',secs:'ሰከንድ',buy:'🎟 ትኬት ግዛ — ETB 3,000',watchlive:'▶ ቀጥታ እጣ ተመልከት',verified:'የተረጋገጠ እጣ',smsticket:'ትኬት በSMS',featured:'የተመረጠ ሽልማት',ticket:'ትኬት',tickets:'ትኬቶች',pick:'ቁጥር ምረጥ →',sold:'ተሽጧል',remaining:'ቀሪ',players:'ተጫዋቾች',filled:'ተሞልቷል',active:'ንቁ እጣዎች',choosecar:'መኪናዎን ይምረጡ',buy2:'ግዛ',profile:'መገለጫ',back:'ተመለስ',continue:'ወደ ክፍያ ቀጥል →',checkout:'ክፍያ →',search:'ፈልግ',quickpick:'ፈጣን ምርጫ',all:'ሁሉም',available:'ነጻ',pending:'በመጠባበቅ',selected:'ተመርጧል',total:'ድምር',find:'ፈልግ',save:'አስቀምጥ'},
+om:{home:'Mana',mytickets:'Tikeetii Koo',winners:'Mo\'attoota',watching:'ilaalaa jiru',livedraw:'CARRAA KALLATTII',tonight:'HAR\'A GALGALA 9:00',win:'Har\'a',thenight:'Galgala Mo\'i.',herosub:'Lakkoofsa carraa kee filadhu, sekondii keessatti kaffali, konkolaataan kee kallattiin yoo ba\'u ilaali.',hours:'SA\'AATII',mins:'DAQIIQAA',secs:'SEKONDII',buy:'🎟 Tikeetii Bitadhu — ETB 3,000',watchlive:'▶ Carraa Kallattii Ilaali',verified:'Carraa mirkanaa\'e',smsticket:'Tikeetii SMS dhaan',featured:'BADHAASA FILATAMAA',ticket:'Tikeetii',tickets:'tikeetii',pick:'Lakkoofsa Filadhu →',sold:'Gurgurame',remaining:'Hafe',players:'Taphattoota',filled:'Guutame',active:'CARRAALEE JIRAN',choosecar:'Konkolaataa kee filadhu',buy2:'Bitadhu',profile:'Piroofaayilii',back:'Deebi\'i',continue:'Gara Kaffaltii →',checkout:'Kaffaltii →',search:'Barbaadi',quickpick:'Filannoo Ariifataa',all:'Hunda',available:'Bilisa',pending:'Eegaa jira',selected:'Filatame',total:'Waliigala',find:'Barbaadi',save:'Olkaa\'i'}};
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>EN[e.dataset.i]=e.textContent);
+function setLang(l){lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+ document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=(I18N[l]&&I18N[l][e.dataset.i])||EN[e.dataset.i]||e.textContent});
+ $('pf-lang').value=l;toast(l==='am'?'አማርኛ ተመርጧል ✓':l==='om'?'Afaan Oromoo filatame ✓':'English selected ✓')}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);
+ try{Telegram.WebApp.HapticFeedback.notificationOccurred('success')}catch(e){}}
+function go(s){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('on'));$('s-'+s).classList.add('on');
+ document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===s||(s==='checkout'&&b.dataset.nav==='detail')));
+ window.scrollTo({top:0,behavior:'smooth'});if(s==='tickets')renderMy();if(s==='profile')renderProfile();if(s==='admin')renderAdmin()}
+/* deterministic board state */
+function stateOf(lot,n){if(myTickets.some(t=>t.lot===lot&&t.no===n))return'mine';
+ let h=(n*2654435761+lot*40503)>>>0;h^=h>>13;const pct=LOT[lot].sold/LOT[lot].total*100,r=h%100;
+ if(r<pct-4)return'sold';if(r<pct+3)return'pending';return'available'}
+function renderLotteries(){$('lotteries').innerHTML=LOT.map((L,i)=>{const pct=Math.round(L.sold/L.total*100);return`
+ <article class="card"><div class="img"><img src="suv-hero.jpg" style="filter:${L.filter}" alt="${L.name}">
+ <span class="tag ${i?'gold':''}">● ${L.tag}</span><button class="fav ${favs.has(i)?'on':''}" onclick="toggleFav(${i},this)" aria-label="favourite">${favs.has(i)?'♥':'♡'}</button></div>
+ <div class="body"><h3>${L.name}</h3><p style="color:var(--mut);font-size:13px;margin-top:3px">${L.spec}</p>
+ <div class="meta"><span>🎟 <b>ETB ${fmt(L.price)}</b></span><span>${fmt(L.sold)} / ${fmt(L.total)} sold</span><span><b>${pct}%</b></span></div>
+ <div class="progress"><i style="width:${pct}%"></i></div>
+ <div class="meta"><span>👥 ${fmt(L.part)} players</span><span>🕘 Tonight 9:00 PM</span></div>
+ <button class="btn" style="width:100%" onclick="openDetail(${i})">Pick Numbers →</button></div></article>`}).join('')}
+function toggleFav(i,btn){favs.has(i)?favs.delete(i):favs.add(i);store.set('ld_favs',[...favs]);renderLotteries();toast(favs.has(i)?'♥ Saved to favourites':'Removed from favourites')}
+function maskPhone(p){const d=p.replace(/\D/g,'');return '+251 '+d.slice(1,2)+'•• ••• '+d.slice(-3)}
+function winnerHTML(w){return`<div class="winner"><div class="ava">${w.n[0]}</div><div><b>${w.n}</b> · ${w.c}<small>${w.car} · ${w.d} · ${maskPhone(w.ph)}</small></div><div class="wn"><b>#${pad(w.no)}</b><small>WINNER 🏆</small></div></div>`}
+function renderWinners(){$('home-winners').innerHTML=WINNERS.slice(0,3).map(winnerHTML).join('');$('all-winners').innerHTML=WINNERS.map(winnerHTML).join('');
+ const items=WINNERS.map(w=>`🏆 ${w.n} (${w.c}) won ${w.car} · #${pad(w.no)}`).join('<span>✦</span>');
+ $('mq').innerHTML=`<span>${items}</span><span>✦</span><span>${items}</span>`}
+/* detail */
+function openDetail(i){cur=i;sel=new Set();page=0;filter='all';qty=1;$('qty').textContent=1;
+ document.querySelectorAll('#num-filter .chip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all'));
+ const L=LOT[i],pct=Math.round(L.sold/L.total*100);
+ $('d-img').style.filter=L.filter;$('d-name').textContent=L.name;$('d-float').innerHTML=`🎟 ETB ${fmt(L.price)}`;
+ $('d-meta').innerHTML=`${L.spec} · <b>ETB ${fmt(L.price)}</b> / ticket · ${fmt(L.total)} tickets`;
+ $('d-sold').textContent=fmt(L.sold);$('d-left').textContent=fmt(L.total-L.sold);$('d-pct').textContent=pct+'%';$('d-prog').style.width=pct+'%';
+ renderNums();syncSel();go('detail')}
+function filteredNums(){const L=LOT[cur],out=[];for(let n=1;n<=L.total;n++){if(filter==='all'||stateOf(cur,n)===filter)out.push(n)}return out}
+function renderNums(){const list=filteredNums(),pages=Math.max(1,Math.ceil(list.length/PAGE));page=Math.min(page,pages-1);
+ const slice=list.slice(page*PAGE,page*PAGE+PAGE);
+ $('nums').innerHTML=slice.map(n=>{const st=stateOf(cur,n);return`<button class="num ${st} ${sel.has(n)?'sel':''}" ${st==='sold'||st==='pending'||st==='mine'?'disabled':''} onclick="toggleNum(${n})">${pad(n)}</button>`}).join('')||'<p style="color:var(--mut);grid-column:1/-1">No numbers in this filter.</p>';
+ $('page-info').textContent=`Page ${page+1} / ${pages} · ${fmt(list.length)} numbers`}
+function pageNum(d){page+=d;if(page<0)page=0;renderNums()}
+function setFilter(f,btn){filter=f;page=0;document.querySelectorAll('#num-filter .chip').forEach(c=>c.classList.toggle('on',c===btn));renderNums()}
+function toggleNum(n){sel.has(n)?sel.delete(n):sel.add(n);renderNums();syncSel();
+ try{Telegram.WebApp.HapticFeedback.impactOccurred('light')}catch(e){}}
+function searchNum(){const v=parseInt($('num-search').value,10),L=LOT[cur];
+ if(!v||v<1||v>L.total){toast(`Enter a number 1 – ${fmt(L.total)}`);return}
+ const st=stateOf(cur,v);
+ if(st!=='available'){toast(`#${pad(v)} is ${st}`);filter='all';document.querySelectorAll('#num-filter .chip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all'))}
+ else{sel.add(v);toast(`✓ #${pad(v)} selected`)}
+ page=Math.floor((v-1)/PAGE);if(filter!=='all'){page=0}renderNums();syncSel()}
+function quickPick(){const L=LOT[cur],avail=[];for(let n=1;n<=L.total;n++)if(stateOf(cur,n)==='available'&&!sel.has(n))avail.push(n);
+ for(let k=0;k<qty&&avail.length;k++){sel.add(avail.splice(Math.floor(Math.random()*avail.length),1)[0])}
+ renderNums();syncSel();toast(`🎲 ${qty} lucky number${qty>1?'s':''} picked`)}
+function clearSel(){sel.clear();renderNums();syncSel()}
+function qtyCh(d){qty=Math.max(1,Math.min(20,qty+d));$('qty').textContent=qty}
+function syncSel(){const L=LOT[cur],arr=[...sel].sort((a,b)=>a-b),total=arr.length*L.price;
+ $('sel-chips').innerHTML=arr.length?arr.map(n=>`<button class="chip on" onclick="toggleNum(${n})">#${pad(n)} ✕</button>`).join(''):'<span style="color:var(--mut);font-size:14px">None yet — tap a number</span>';
+ $('sum-price').textContent='ETB '+fmt(L.price);$('sum-count').textContent=arr.length;$('sum-total').textContent='ETB '+fmt(total);
+ $('to-checkout').disabled=!arr.length;$('tray').style.display=arr.length?'flex':'none';
+ $('tray-count').textContent=arr.length;$('tray-total').textContent='ETB '+fmt(total)}
+function shareLottery(){const L=LOT[cur],text=`🚗 WIN THE NIGHT! ${L.name} live draw tonight 9PM. Ticket ETB ${fmt(L.price)}. Pick your lucky numbers:`;
+ if(navigator.share)navigator.share({title:'LUCKY DRIVE',text,url:location.href}).catch(()=>{});
+ else{navigator.clipboard&&navigator.clipboard.writeText(text+' '+location.href);toast('🔗 Link copied — share it!')}}
+/* checkout */
+function summaryHTML(){const L=LOT[cur],arr=[...sel].sort((a,b)=>a-b);
+ return`<div class="row"><span>Car</span><b>${L.name}</b></div><div class="row"><span>Numbers</span><b>${arr.map(n=>'#'+pad(n)).join(' ')||'—'}</b></div>
+ <div class="row"><span>Price × ${arr.length}</span><b>ETB ${fmt(L.price)} × ${arr.length}</b></div>
+ <div class="row total"><span>Total</span><b>ETB ${fmt(L.price*arr.length)}</b></div>`}
+function toCheckout(){if(!sel.size)return;$('co-summary').innerHTML=summaryHTML();
+ if(profile.name)$('co-name').value=profile.name;if(profile.phone)$('co-phone').value=profile.phone;
+ coShow(1);go('checkout')}
+function coShow(n){[1,2,3].forEach(i=>{$('co-'+i).style.display=i===n?'block':'none';
+ $('st'+i).className=i===n?'on':(i<n?'done':'')});$('co-done').style.display='none'}
+function validPhone(p){return /^(\+251|0)[79]\d{8}$/.test(p.replace(/[\s-]/g,''))}
+function coStep(n){if(n===2){const name=$('co-name').value.trim(),phone=$('co-phone').value.trim();
+  if(name.length<3){$('co-err').textContent='Please enter your full name.';return}
+  if(!validPhone(phone)){$('co-err').textContent='Enter a valid Ethiopian phone, e.g. 0911 234 567.';return}
+  $('co-err').textContent='';profile={name,phone};store.set('ld_profile',profile)}
+ if(n===3){$('co-review').innerHTML=summaryHTML()+`<div class="row"><span>Player</span><b>${profile.name}</b></div>
+  <div class="row"><span>Phone</span><b>${maskPhone(profile.phone)}</b></div><div class="row"><span>Pay with</span><b>${payMethod}</b></div>`}
+ coShow(n)}
+function renderPay(){$('payopts').innerHTML=PAY.map(p=>`<button class="payopt ${payMethod===p.id?'on':''}" onclick="payMethod='${p.id}';renderPay()">
+ <span class="ic" style="background:${p.c}">${p.ic}</span><span><b>${p.n}</b><small>${p.s}</small></span>
+ <span style="margin-left:auto;color:var(--gold2);font-weight:950">${payMethod===p.id?'●':'○'}</span></button>`).join('')}
+function qrHTML(seed){let h='';for(let i=0;i<49;i++){h+=`<i style="opacity:${((seed*(i+7))%5)<3?1:0}"></i>`}return`<div class="qr">${h}</div>`}
+function ticketHTML(t){return`<div class="tkt"><div style="display:flex;justify-content:space-between;gap:12px"><div>
+ <small>LUCKY DRIVE · ${LOT[t.lot].name.toUpperCase()}</small><div class="no">#${pad(t.no)}</div>
+ <small>${t.name} · ${maskPhone(t.phone)} · ${t.pay} · ${t.date}</small><br><small>Draw tonight 9:00 PM EAT · GOOD LUCK 🍀</small></div>${qrHTML(t.no)}</div></div>`}
+function placeOrder(){const L=LOT[cur],date=new Date().toLocaleDateString('en-GB');
+ const bought=[...sel].sort((a,b)=>a-b).map(no=>({lot:cur,no,name:profile.name,phone:profile.phone,pay:payMethod,date}));
+ myTickets=[...bought,...myTickets];store.set('ld_tickets',myTickets);
+ LOT[cur].sold+=bought.length;
+ [1,2,3].forEach(i=>{$('co-'+i).style.display='none';$('st'+i).className='done'});
+ $('co-done').style.display='block';$('done-tickets').innerHTML=bought.map(ticketHTML).join('');
+ sel.clear();confetti(90);toast('🎉 Tickets confirmed!');renderLotteries()}
+/* my tickets / profile */
+function renderMy(list){const show=list||myTickets;
+ $('my-tickets').innerHTML=show.length?show.map(ticketHTML).join(''):
+ `<div class="panel" style="text-align:center;padding:38px"><div style="font-size:46px">🎟</div><h3>No tickets yet</h3>
+ <p style="color:var(--mut);margin:8px 0 16px">Your lucky numbers will appear here.</p>
+ <button class="btn" onclick="openDetail(0)">Buy Your First Ticket</button></div>`}
+function lookup(){const p=$('lookup-phone').value.trim();
+ if(!validPhone(p)){$('lookup-err').textContent='Enter a valid Ethiopian phone number.';return}
+ $('lookup-err').textContent='';const norm=x=>x.replace(/\D/g,'').slice(-9);
+ const found=myTickets.filter(t=>norm(t.phone)===norm(p));renderMy(found);
+ toast(found.length?`🎟 ${found.length} ticket(s) found`:'No tickets for that phone (demo data only)')}
+function renderProfile(){if(profile.name)$('pf-name').value=profile.name;if(profile.phone)$('pf-phone').value=profile.phone;
+ $('pf-favs').innerHTML=favs.size?[...favs].map(i=>'♥ '+LOT[i].name).join('<br>'):'No favourites yet — tap ♡ on a car.';
+ const spent=myTickets.reduce((s,t)=>s+LOT[t.lot].price,0);
+ $('pf-stats').innerHTML=`Tickets owned: <b style="color:var(--gold2)">${myTickets.length}</b><br>Total played (demo): <b style="color:var(--gold2)">ETB ${fmt(spent)}</b>`}
+function saveProfile(){const name=$('pf-name').value.trim(),phone=$('pf-phone').value.trim();
+ if(name.length<3||!validPhone(phone)){toast('Enter name + valid phone');return}
+ profile={name,phone};store.set('ld_profile',profile);toast('✓ Profile saved')}
+function toggleNt(b){const on=b.textContent==='ON';b.textContent=on?'OFF':'ON';b.classList.toggle('on',!on)}
+/* admin */
+function renderAdmin(){$('bars').innerHTML=[22,30,26,38,45,52,48,63,74,82,95,100].map(h=>`<i style="height:${h}%"></i>`).join('');
+ const orders=[...myTickets.slice(0,3),...WINNERS.slice(0,4).map(w=>({no:w.no,name:w.n,phone:w.ph,pay:'telebirr'}))];
+ $('admin-orders').innerHTML=orders.map((o,i)=>`<tr><td><b>#${pad(o.no)}</b></td><td>${o.name}</td><td>${maskPhone(o.phone)}</td><td>${o.pay||'telebirr'}</td><td style="color:var(--green);font-weight:800">PAID ✓</td></tr>`).join('');
+ $('verify-q').innerHTML=WINNERS.slice(0,3).map((w,i)=>`<div class="row"><span><b>${w.n}</b> · ${w.c}<br><small>${maskPhone(w.ph)} · ID photo</small></span>
+ <span><button class="chip on" onclick="this.parentElement.innerHTML='✓ Approved';toast('✓ Verified')">Approve</button>
+ <button class="chip" onclick="this.parentElement.innerHTML='✕ Rejected'">Reject</button></span></div>`).join('')}
+/* draw + confetti */
+function confetti(n){const cols=['#f5c542','#ffdf8a','#fff3cf','#35e08a','#ffffff'];
+ for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';
+ c.style.left=Math.random()*100+'vw';c.style.background=cols[i%cols.length];
+ c.style.animationDuration=(2.2+Math.random()*2)+'s';c.style.animationDelay=(Math.random()*.5)+'s';
+ document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
+let drawing=false;
+function startDraw(){$('draw-modal').classList.add('on');$('draw-no').textContent='····';
+ $('draw-title').textContent='The Draw Is Live.';$('draw-sub').textContent='Good luck to all 2,847 players 🍀';$('draw-btn').style.display=''}
+function closeDraw(){if(!drawing)$('draw-modal').classList.remove('on')}
+function runDraw(){if(drawing)return;drawing=true;$('draw-btn').style.display='none';
+ const mine=myTickets.filter(t=>t.lot===0).map(t=>t.no);
+ const win=mine.length&&Math.random()<.35?mine[0]:4821,target=pad(win);let locked=0;
+ const iv=setInterval(()=>{let s='';for(let i=0;i<4;i++)s+=i<locked?target[i]:Math.floor(Math.random()*10);
+  $('draw-no').textContent=s},70);
+ const lock=setInterval(()=>{locked++;try{Telegram.WebApp.HapticFeedback.impactOccurred('medium')}catch(e){}
+  if(locked>=4){clearInterval(iv);clearInterval(lock);$('draw-no').textContent=target;
+   const isMine=mine.includes(win);
+   $('draw-title').textContent=isMine?'🎉 YOU WIN!':'🏆 WINNER #'+target;
+   $('draw-sub').textContent=isMine?'Your ticket won the BYD Qin Plus! We will call you to verify.':'Chaltu B. · Adama · verified by phone + ID · phone masked';
+   $('draw-btn').style.display='';$('draw-btn').textContent='🎲 Draw Again';drawing=false;confetti(120)}},850)}
+/* countdown + live counters */
+function tick(){const now=new Date(),end=new Date(now);end.setHours(21,0,0,0);if(end<now)end.setDate(end.getDate()+1);
+ let s=Math.floor((end-now)/1000);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+ $('cd-h').textContent=String(h).padStart(2,'0');$('cd-m').textContent=String(m).padStart(2,'0');$('cd-s').textContent=String(ss).padStart(2,'0')}
+setInterval(tick,1000);tick();
+let viewers=12480,soldLive=3510;
+setInterval(()=>{viewers=Math.max(9000,viewers+Math.floor(Math.random()*121)-45);$('viewers').textContent=fmt(viewers);
+ if(Math.random()<.4&&soldLive<4490){soldLive++;$('st-sold').textContent=fmt(soldLive);$('st-left').textContent=fmt(4500-soldLive);
+ $('hero-prog').style.width=(soldLive/4500*100)+'%'}},2800);
+/* init */
+renderLotteries();renderWinners();renderPay();renderMy();
+try{Telegram.WebApp.ready();Telegram.WebApp.expand();
+ const u=Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user;
+ if(u&&!profile.name){profile.name=[u.first_name,u.last_name].filter(Boolean).join(' ')}}catch(e){}
+if(location.hash==='#admin')go('admin');else if(location.hash==='#tickets')go('tickets');else if(location.hash==='#winners')go('winners');
+</script></body></html>
